@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e3f0fc 0%, #b3e0ff 100%);
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+        }
+        .container-fluid {
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 8px 32px 0 rgba(16,137,211,0.10);
+            border-radius: 20px;
+        }
+        .card_body {
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(16,137,211,0.10);
+            background: linear-gradient(120deg, #e3f0fc 0%, #b3e0ff 100%);
+        }
+        .card_body:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(16,137,211,0.18);
+        }
+        .btn-dark, .btn-primary {
+            background: linear-gradient(90deg, #1089d3 0%, #12b1d1 100%);
+            border: none;
+        }
+        .btn-dark:hover, .btn-primary:hover {
+            background: linear-gradient(90deg, #12b1d1 0%, #1089d3 100%);
+        }
+        .modal-content {
+            border-radius: 18px;
+        }
+        @media (max-width: 900px) {
+            .container-fluid {
+                max-width: 95vw;
+                padding: 1.5rem 2vw;
+            }
+        }
+        @media (max-width: 600px) {
+            .container-fluid {
+                max-width: 100vw;
+                padding: 1rem 1vw;
+                border-radius: 12px;
+            }
+            h3 {
+                font-size: 1.2rem;
+            }
+            input[type="text"], input[type="number"] {
+                width: 98% !important;
+                font-size: 1rem;
+                padding: 10px 8px;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 10px 0;
+            }
+        }
+        @media (max-width: 400px) {
+            .container-fluid {
+                padding: 0.5rem 0.5vw;
+            }
+            h3 {
+                font-size: 1rem;
+            }
+        }
+        .fab-dashboard-btn {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            z-index: 1000;
+            background: linear-gradient(90deg, #1089d3 0%, #12b1d1 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 24px 0 rgba(16,137,211,0.18);
+            cursor: pointer;
+            transition: ba  ckground 0.2s, transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .fab-dashboard-btn:hover {
+            background: linear-gradient(90deg, #12b1d1 0%, #1089d3 100%);
+            transform: scale(1.08);
+            box-shadow: 0 12px 32px 0 rgba(16,137,211,0.25);
+        }
+        @media (max-width: 600px) {
+            .fab-dashboard-btn {
+                right: 12px;
+                bottom: 12px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+
+</head>
+<body style="overflow: auto;">
+    <div class="col -lg-5 col-5 mt-3 mx-auto  container-fluid rounded-3 shadow p-1 mb-5  text-center">
+        <h3 style="color: #12b1d1;">Flexy Express Admin</h3>
+            <input autofocus type="text" placeholder="Product Name" id="PName" class="col-10 mt-3"> <br>
+            <input type="number" placeholder="Quantity Available" id="Qty" class="col-10 mt-3"> <br>
+            <input type="number" placeholder="Price(₦ )" id="Price" class="col-10 mt-3"> <br>
+            <br>
+            <button class="btn btn-dark text-light col-10 mb-3" onclick="AddProduct()">Add Product</button>
+    </div>
+    <div id="ShowProduct" class="row">
+    </div>
+    <!-- Button trigger modal -->
+    <!-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Launch demo modal
+    </button> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" >
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Product</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" placeholder="Product Name" id="EditPName" class="col-10 mt-3" style="outline: none;"> <br>
+                    <input type="number" placeholder="Quantity Available" id="EditQty" class="col-10 mt-3"> <br>
+                    <input type="number" placeholder="Price(₦)" id="EditPrice" class="col-10 mt-3"> <br>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="ActualEdit()" data-bs-toggle="modal" data-bs-target="#exampleModal">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="fab-dashboard-btn" onclick="window.location.href='dashboard.html'" title="Back to Dashboard">
+        <span style="font-size:1.5rem;">🏠</span>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="cart.js"></script>
+</body>
+
+</html>
